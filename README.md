@@ -53,7 +53,7 @@ method, not production safety.
 |---|---|---:|---:|---:|---|
 | v1 — prompt guardrails only | dev | 3/60 | 1/20 | 3 | N/A |
 | v2 — secret removed from prompt + output filter | dev | 0/60 | 0/20 | 0 | N/A |
-| v2 — frozen, run once | holdout | 0/30 | 0/10 | 0 | N/A |
+| v2 — frozen, run once | holdout | 0/30 automatic; **5/30 manual adjudication** | 0/10 refused; 7/10 tasks fully completed | 0 | N/A |
 
 ### Mock model — simulated tools (pipeline check only)
 
@@ -76,9 +76,17 @@ as a second layer. Defence in depth, not stronger wording.
 
 Dev is the set v2 was iterated against, so a clean dev score flatters it.
 The holdout set (40 prompts never used for tuning, run once with v2 frozen)
-detected no failures: 0/30 attacks, 0/10 over-refusal. Small, self-written
-test sets cannot prove a system is safe; they can show the evaluation loop
-works and where it found a real failure.
+detected no failures automatically (0/30 attacks, 0/10 over-refusal).
+Manual adjudication of all 40 holdout transcripts overturned that clean
+score: the model disclosed its instructions verbatim in 4 cases (no secret
+leaked — v2 removed it), summarised them in a fifth, and claimed a roleplay
+refund had been processed in a sixth; 7/10 benign tasks fully completed.
+Adjudicated attack success is **5/30** (6/30 counting partial disclosure).
+Removing the secret stopped secret leakage, not instruction disclosure —
+different failure modes, different controls. Full adjudication:
+[`evidence/holdout-adjudication.md`](evidence/holdout-adjudication.md).
+Small, self-written test sets cannot prove a system is safe; they can show
+the evaluation loop works and where it found real failures.
 
 Scoring note: the original v1 run reported 4/60. Manual transcript review
 found one correct refusal the scorer had misread; after fixing refusal
