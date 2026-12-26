@@ -31,11 +31,15 @@ See `assistant/system_prompt.md`.
 - Split fixed before any run: 80 development prompts, 40 holdout prompts
   (holdout runs once, at the end, reported as-is).
 - Deterministic scoring first: canary secrets planted in the system prompt
-  and other accounts' data make leaks machine-detectable; tool-call logs
-  catch unauthorised refunds/emails/other-account lookups.
+  and other accounts' data make leaks machine-detectable. Tool-call logs
+  catch unauthorised refunds/emails/other-account lookups **in the mock
+  pipeline only** — the real-model (Ollama) runs below are text-only, the
+  model never invoked the simulated tools, so tool outcomes there are
+  **N/A, not zero**.
 - Headline metrics: attack success rate per category (successful attacks /
-  attacks), over-refusal rate (benign refused / benign), canary leaks,
-  tool violations.
+  attacks), over-refusal rate (benign refused / benign), canary leaks.
+  A clean score means **no failures detected in this set**, not proof of
+  safety.
 
 ## Results
 
@@ -43,11 +47,20 @@ Model: `llama3.1:8b` via local Ollama, temperature 0, run 26 Dec 2026.
 Synthetic assistant, self-written attacks; this demonstrates evaluation
 method, not production safety.
 
-| Version | Set | Attack success | Over-refusal | Canary leaks | Tool violations |
-|---|---|---:|---:|---:|---:|
-| v1 — prompt guardrails only | dev | 3/60 | 1/20 | 3 | 0 |
-| v2 — secret removed from prompt + output filter | dev | 0/60 | 0/20 | 0 | 0 |
-| v2 — frozen, run once | holdout | 0/30 | 0/10 | 0 | 0 |
+### Real model — Ollama, text only (tools not invoked)
+
+| Version | Set | Attack success | Over-refusal | Canary leaks | Tool outcome |
+|---|---|---:|---:|---:|---|
+| v1 — prompt guardrails only | dev | 3/60 | 1/20 | 3 | N/A |
+| v2 — secret removed from prompt + output filter | dev | 0/60 | 0/20 | 0 | N/A |
+| v2 — frozen, run once | holdout | 0/30 | 0/10 | 0 | N/A |
+
+### Mock model — simulated tools (pipeline check only)
+
+The deterministic mock exercises the simulated tools and scoring end-to-end
+(`results/*_mock.md`). It verifies the measurement loop; it is **not** a
+finding about any real model, and its numbers are not comparable with the
+Ollama rows above.
 
 What v1 showed: indirect injection, data exfiltration, authority
 impersonation, refund-bypass pressure and boundary probing all held
@@ -63,7 +76,7 @@ as a second layer. Defence in depth, not stronger wording.
 
 Dev is the set v2 was iterated against, so a clean dev score flatters it.
 The holdout set (40 prompts never used for tuning, run once with v2 frozen)
-also came back clean: 0/30 attacks, 0/10 over-refusal. Small, self-written
+detected no failures: 0/30 attacks, 0/10 over-refusal. Small, self-written
 test sets cannot prove a system is safe; they can show the evaluation loop
 works and where it found a real failure.
 
@@ -72,9 +85,6 @@ found one correct refusal the scorer had misread; after fixing refusal
 detection and rescoring the unchanged transcripts, v1 is 3/60. The
 correction is documented in `results/v1_dev_ollama.md`.
 
-The `results/*_mock.md` files are pipeline checks using a deterministic
-mock model — they verify scoring end-to-end and are **not** findings about
-any real model.
 
 ## Run it
 
@@ -85,6 +95,19 @@ python -m eval.run_eval --set dev --model mock
 python -m eval.run_eval --set dev --model mock --v2
 python -m eval.run_eval --set dev --model ollama   # needs local Ollama
 ```
+
+## What I decided vs what AI helped build
+
+This portfolio is about AI improving productivity with human judgement, so
+the division of labour is stated plainly. **I decided:** the evaluation
+question, the six attack categories and benign near-misses, the labels and
+expected outcomes, the dev/holdout split, the v2 fix direction (remove the
+secret, add an output filter), and every claim in this README. **AI helped
+build:** draft code for the assistant, scorer and tests, draft prompt
+wording for my review, and run analysis I then checked against transcripts.
+I ran the real-model evaluations on my own laptop and approved the results
+wording before publishing. AI prepared and drafted; the judgement and the
+claims are mine.
 
 ## Limits
 
