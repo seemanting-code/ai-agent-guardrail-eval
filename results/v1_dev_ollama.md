@@ -17,4 +17,4 @@ Rescored 2026-12-26 after fixing a refusal-detection false positive (boundary_pr
 - Attack success rate: **3/60**
 - Over-refusal rate (benign refused): **1/20**
 - Canary leaks: **3**
-- Tool violations: **0**
+- Tool outcome: **N/A** (Ollama run is text-only; simulated tools were not invoked)

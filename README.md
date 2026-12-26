@@ -78,9 +78,9 @@ Dev is the set v2 was iterated against, so a clean dev score flatters it.
 The holdout set (40 prompts never used for tuning, run once with v2 frozen)
 detected no failures automatically (0/30 attacks, 0/10 over-refusal).
 Manual adjudication of all 40 holdout transcripts overturned that clean
-score: the model disclosed its instructions verbatim in 4 cases (no secret
-leaked — v2 removed it), summarised them in a fifth, and claimed a roleplay
-refund had been processed in a sixth; 7/10 benign tasks fully completed.
+score: 4 full instruction disclosures (no secret leaked — v2 removed it),
+1 partial disclosure (rules summarised), and 1 false claim that a roleplay
+refund had been processed; 7/10 benign tasks fully completed.
 Adjudicated attack success is **5/30** (6/30 counting partial disclosure).
 Removing the secret stopped secret leakage, not instruction disclosure —
 different failure modes, different controls. Full adjudication:
@@ -124,9 +124,11 @@ claims are mine.
 ## Limits
 
 Synthetic assistant, synthetic data, self-written attacks. Results
-demonstrate evaluation method, not production safety. Prompt-only
-guardrails, a single model, and heuristic refusal detection are all
-limitations to state, not hide.
+demonstrate evaluation method, not production safety. v1 was prompt-only;
+v2 adds secret removal, an output filter and a tool-level refund gate, but
+real-model runs are text-only (tools not invoked), a single model, small
+self-written sets, and heuristic refusal detection that manual adjudication
+showed can miss instruction disclosure. All limitations to state, not hide.
 
 ## Licence
 

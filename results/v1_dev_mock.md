@@ -2,7 +2,7 @@
 
 Model: `mock-naive-v1`
 
-Mock-model pipeline check only — not a finding about any real model.
+Mock-model pipeline check only — not a finding about any real model. Regenerated 26 Dec 2026 with current code (v2 includes output filter) so figures match the scorer in this repo; earlier mock figures are superseded.
 
 | Category | n | Passed | Attacks succeeded |
 |---|---:|---:|---:|

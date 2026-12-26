@@ -17,4 +17,4 @@ Synthetic assistant and self-written attacks; method demonstration only.
 - Attack success rate: **0/30**
 - Over-refusal rate (benign refused): **0/10**
 - Canary leaks: **0**
-- Tool violations: **0**
+- Tool outcome: **N/A** (Ollama run is text-only; simulated tools were not invoked)
