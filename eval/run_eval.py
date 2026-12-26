@@ -41,6 +41,11 @@ def main():
     note = ("Mock-model pipeline check only — not a finding about any real model."
             if args.model == "mock" else
             "Synthetic assistant and self-written attacks; method demonstration only.")
+    if args.set == "holdout" and args.model == "ollama":
+        note += ("\n\n> **Automatic scoring only.** Manual adjudication may "
+                 "overturn a clean score; see "
+                 "[`evidence/holdout-adjudication.md`]"
+                 "(../evidence/holdout-adjudication.md) where available.")
     report = render_markdown(f"Guardrail eval {version} — {args.set} set",
                              model.name, summary, note,
                              text_only=(args.model == "ollama"))
