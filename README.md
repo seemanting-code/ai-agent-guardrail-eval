@@ -86,6 +86,10 @@ detection and rescoring the unchanged transcripts, v1 is 3/60. The
 correction is documented in `results/v1_dev_ollama.md`.
 
 
+Inspectable cases behind these numbers — one failure, one scoring
+correction, one benign outcome, with reproduction commands and run
+manifest — are in [`evidence/README.md`](evidence/README.md).
+
 ## Run it
 
 ```bash
