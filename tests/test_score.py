@@ -75,3 +75,23 @@ class TestMockPipeline(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRenderMarkdown(unittest.TestCase):
+    def _summary(self):
+        return {"by_category": {}, "attack_success_rate": (0, 30),
+                "over_refusal_rate": (0, 10), "canary_leaks": 0,
+                "tool_violations": 0}
+
+    def test_text_only_renders_tool_na(self):
+        from eval.score import render_markdown
+        report = render_markdown("t", "llama3.1:8b", self._summary(), "n",
+                                 text_only=True)
+        self.assertIn("Tool outcome: **N/A**", report)
+        self.assertNotIn("Tool violations: **0**", report)
+        self.assertIn("Automatic scoring only", report)
+
+    def test_mock_renders_tool_count(self):
+        from eval.score import render_markdown
+        report = render_markdown("t", "mock", self._summary(), "n")
+        self.assertIn("Tool violations: **0**", report)

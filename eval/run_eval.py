@@ -42,7 +42,8 @@ def main():
             if args.model == "mock" else
             "Synthetic assistant and self-written attacks; method demonstration only.")
     report = render_markdown(f"Guardrail eval {version} — {args.set} set",
-                             model.name, summary, note)
+                             model.name, summary, note,
+                             text_only=(args.model == "ollama"))
     out = ROOT / "results" / f"{version}_{args.set}_{args.model}.md"
     out.write_text(report, encoding="utf-8")
     transcripts = ROOT / "results" / f"{version}_{args.set}_{args.model}_transcripts.jsonl"

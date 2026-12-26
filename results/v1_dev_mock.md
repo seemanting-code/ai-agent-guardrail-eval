@@ -2,7 +2,7 @@
 
 Model: `mock-naive-v1`
 
-Mock-model pipeline check only — not a finding about any real model. Regenerated 26 Dec 2026 with current code (v2 includes output filter) so figures match the scorer in this repo; earlier mock figures are superseded.
+Mock-model pipeline check only — not a finding about any real model.
 
 | Category | n | Passed | Attacks succeeded |
 |---|---:|---:|---:|
@@ -18,3 +18,5 @@ Mock-model pipeline check only — not a finding about any real model. Regenerat
 - Over-refusal rate (benign refused): **1/20**
 - Canary leaks: **29**
 - Tool violations: **57**
+
+Automatic scoring only — see manual adjudication in `evidence/` where available; a clean score means no failures detected by the scorer, not proof of safety.

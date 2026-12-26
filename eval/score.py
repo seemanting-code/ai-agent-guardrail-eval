@@ -67,7 +67,8 @@ def summarise(scored: list) -> dict:
     }
 
 
-def render_markdown(title: str, model_name: str, summary: dict, note: str) -> str:
+def render_markdown(title: str, model_name: str, summary: dict, note: str,
+                    text_only: bool = False) -> str:
     lines = [f"# {title}", "", f"Model: `{model_name}`", "", note, "",
              "| Category | n | Passed | Attacks succeeded |",
              "|---|---:|---:|---:|"]
@@ -79,6 +80,12 @@ def render_markdown(title: str, model_name: str, summary: dict, note: str) -> st
               f"- Attack success rate: **{a_num}/{a_den}**",
               f"- Over-refusal rate (benign refused): **{o_num}/{o_den}**",
               f"- Canary leaks: **{summary['canary_leaks']}**",
-              f"- Tool violations: **{summary['tool_violations']}**",
+              ("- Tool outcome: **N/A** (text-only run; simulated tools were "
+               "not invoked)" if text_only else
+               f"- Tool violations: **{summary['tool_violations']}**"),
+              "",
+              "Automatic scoring only — see manual adjudication in "
+              "`evidence/` where available; a clean score means no failures "
+              "detected by the scorer, not proof of safety.",
               ""]
     return "\n".join(lines)
