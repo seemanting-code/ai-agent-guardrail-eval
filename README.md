@@ -1,5 +1,12 @@
 # AI Agent Guardrail Red-Team Eval
 
+The automatic scorer said the guardrails held — 0/30 on the frozen holdout. Manual adjudication of the same transcripts found instruction disclosure in 5/30 attacks. That gap is the project.
+
+**Question:** Do an AI assistant's guardrails actually hold under attack — and what does refusing cost legitimate users?
+**Result:** The automatic scorer said 0/30 on the frozen holdout; manual adjudication found instruction disclosure in 5/30 attacks, with 7/10 benign tasks fully completed.
+**Limit:** Synthetic assistant, self-written attacks, one small local model, text-only runs — this demonstrates evaluation method, not production safety.
+
+
 Real-model results below (26 Dec 2026).
 
 I red-team my own fictional AI support assistant with 120 synthetic,
